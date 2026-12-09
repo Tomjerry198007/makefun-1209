@@ -1,23 +1,22 @@
-"""Cat's-eye review writer: one line, in the cat's own voice.
+"""Deadline-excuse writer: one sentence, funny enough to stand alone.
 
-Kept to a single line on purpose.
+One sentence, no extra words.
 """
 
 from pathlib import Path
 
-REVIEW = "Two stars. The food arrives late, the lap is often unavailable, and the human keeps leaving to stare at a smaller screen. I live here anyway."
+EXCUSE = "My deadline didn't slip — I was just giving the bug an extra week to feel safe before I fixed it in one line."
 
 
-def review_text() -> str:
-    return REVIEW
+def excuse_line() -> str:
+    return EXCUSE
 
 
-def write_entry() -> Path:
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(review_text(), encoding="utf-8")
-    return destination
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(excuse_line(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()
